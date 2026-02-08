@@ -1,0 +1,10 @@
+---
+description: General rules
+globs: **/*.md
+alwaysApply: true
+---
+
+# General Rules
+
+- For Markdown documents, should you need a diagram or a chart — use Mermaid notation.
+- If you use Mermaid — the developer uses a dark IDE theme. Avoid custom background colors (especially light `rgb()` values) that cause poor contrast. Prefer Mermaid's default theme colors or use dark backgrounds with light text if customizing.
