@@ -52,10 +52,10 @@ graph TD
         Pages["Cloudflare Pages<br/><i>apps/web</i><br/>(static HTML/JS/CSS)"]
         API["Cloudflare Worker<br/><i>apps/api</i><br/>(Hono REST API)"]
         Bot["Cloudflare Worker<br/><i>apps/teams-bot</i><br/>(Bot Framework)"]
-        MCP["MCP Server<br/><i>apps/mcp-server</i>"]
         D1[("Cloudflare D1<br/>(SQLite)")]
     end
 
+    MCP["MCP Server<br/><i>apps/mcp-server</i><br/>(stdio — runs locally)"]
     Auth0["Auth0<br/>(JWT issuer — external)"]
 
     Browser -->|"HTTPS"| Pages
@@ -63,7 +63,7 @@ graph TD
     Teams -->|"Bot Framework"| Bot
     Bot -->|"internal call"| API
     Copilot -->|"MCP protocol"| MCP
-    MCP -->|"internal call"| API
+    MCP -->|"HTTPS"| API
     API -->|"read / write"| D1
     Auth0 -.->|"JWT verify"| API
 ```
@@ -73,7 +73,7 @@ graph TD
 1. `apps/web` is built by Vite into static HTML/JS/CSS and deployed to **Cloudflare Pages**.
 2. `apps/api` is the Hono-based REST API deployed as a **Cloudflare Worker**. It owns all business logic: search, CRUD, suggestions, approval. It reads/writes **D1**.
 3. `apps/teams-bot` receives activity from MS Teams (via Bot Framework), translates `/lingo <term>` into an API call, and returns formatted results to the user in Teams.
-4. `apps/mcp-server` exposes glossary tools via the MCP protocol. GitHub Copilot calls these tools, which in turn call the API.
+4. `apps/mcp-server` exposes glossary tools via the MCP protocol using stdio transport. It runs locally on each developer's machine (spawned by Copilot/Cursor), and calls the hosted API over HTTPS. For org-wide rollout, this will be migrated to HTTP/SSE transport and deployed as a hosted service.
 5. **Auth0** issues JWTs. The API Worker verifies them on each request. The Teams bot and MCP server authenticate via service tokens (or skip auth for read-only lookups in the prototype).
 
 **Deployment commands (via Wrangler):**

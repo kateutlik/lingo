@@ -127,7 +127,7 @@ Phases 3 and 4 can overlap (read-only web work can start before auth is ready). 
 
 ## Phase 6: MCP Server
 
-**Goal:** GitHub Copilot can look up glossary terms via MCP.
+**Goal:** GitHub Copilot can look up glossary terms via MCP. Initial implementation uses stdio transport (runs locally on each developer's machine). Org-wide rollout will require migrating to HTTP/SSE transport as a hosted service.
 
 **Tasks:**
 - Scaffold `apps/mcp-server` using the MCP TypeScript SDK (`@modelcontextprotocol/sdk`)
@@ -139,6 +139,8 @@ Phases 3 and 4 can overlap (read-only web work can start before auth is ready). 
 - Test locally by connecting from Cursor or Copilot
 
 **Verification:** In Cursor/Copilot, invoke the `lookup` tool with "SLA" and see definitions returned in the chat.
+
+**Future (rollout):** Migrate to HTTP/SSE transport and deploy as a hosted Worker so users don't need to install anything locally. At that point, add auth so the MCP server can pass user identity to the API.
 
 ---
 
