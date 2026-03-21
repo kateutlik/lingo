@@ -18,7 +18,7 @@ graph LR
     P4 --> P7["Phase 7\nTeams Bot"]
 ```
 
-Phases 3, 4 can overlap. Phases 5, 6, 7 are independent of each other once Phase 4 is complete.
+Phases 3 and 4 can overlap (read-only web work can start before auth is ready). Phases 5, 6, 7 are independent of each other once Phase 4 is complete — but note that Phase 5's contribution flow (suggest term, suggest edit) has a hard dependency on Phase 4 auth being fully deployed first.
 
 ---
 
